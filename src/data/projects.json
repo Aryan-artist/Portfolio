@@ -1,0 +1,90 @@
+[
+  {
+    "id": "videotweet",
+    "title": "VideoTweet",
+    "kind": "Video & microblogging platform",
+    "summary": "A hybrid media platform where video publishing and tweet-style posts live in one feed, with auth, uploads and social interactions.",
+    "techStack": [
+      "React.js",
+      "Express.js",
+      "MongoDB",
+      "Redis",
+      "Cloudinary",
+      "Multer"
+    ],
+    "highlights": [
+      "Designed RESTful APIs in Express and modelled linked user, video and post schemas with MongoDB references and aggregation pipelines for dynamic feed generation.",
+      "Added Redis-backed rate limiting across API endpoints to stop abuse and protect throughput under burst traffic.",
+      "Built credential auth with bcryptjs password hashing, and handled multi-part video and thumbnail uploads through Multer and Cloudinary."
+    ],
+    "liveUrl": "https://video-tweet.vercel.app/",
+    "githubUrl": "https://github.com/Aryan-artist/VideoTweet",
+    "preview": "videotweet"
+  },
+  {
+    "id": "chatapp",
+    "title": "ChatApp",
+    "kind": "Real-time room-based chat",
+    "summary": "Low-latency messaging over raw Node.js WebSockets, with private rooms you join by a six-character code.",
+    "techStack": [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "WebSockets (ws)"
+    ],
+    "highlights": [
+      "Built bidirectional messaging on the raw ws library in TypeScript, with no Socket.IO layer in between.",
+      "Private rooms use cryptographically generated 6-character [0-9A-Z] codes, with broadcasting isolated to each room.",
+      "Live join/leave presence notices, and deterministic per-user colours from 12 curated palettes plus Golden Angle HSL distribution.",
+      "Responsive React 19 + Vite frontend with custom CSS design tokens and environment-driven config for local and production."
+    ],
+    "liveUrl": "https://chat-app-v1-am.vercel.app/",
+    "githubUrl": "https://github.com/Aryan-artist/ChatApp",
+    "preview": "chatapp"
+  },
+  {
+    "id": "bittree",
+    "title": "Bittree",
+    "kind": "Link-in-bio platform",
+    "summary": "Claim a handle, add your links, pick a theme and watch a live phone preview update as you build your page.",
+    "techStack": [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS v4",
+      "MongoDB"
+    ],
+    "highlights": [
+      "Real-time handle availability checks (GET /api/add) and four curated themes with a live mobile preview.",
+      "Link builder supporting up to 25 reorderable links, automatic HTTPS normalisation, avatar fallback initials and MongoDB persistence.",
+      "Force-dynamic public profile routes (/[handle]) with custom 404s, one-tap sharing and a /api/health MongoDB readiness probe."
+    ],
+    "liveUrl": "https://bittree-am.vercel.app/",
+    "githubUrl": "https://github.com/Aryan-artist/Bittree",
+    "preview": "bittree"
+  },
+  {
+    "id": "passop",
+    "title": "PassOP",
+    "kind": "Full-stack password manager",
+    "summary": "Save, copy, edit and delete credentials for any site, backed by an Express API and MongoDB.",
+    "techStack": [
+      "React 19",
+      "Vite",
+      "Tailwind CSS v4",
+      "Express 5",
+      "MongoDB",
+      "React Toastify"
+    ],
+    "highlights": [
+      "Built a React 19 + Vite frontend on a REST API in Express 5 (GET, POST and DELETE on one resource) using the official MongoDB Node.js driver.",
+      "Entries get UUID ids; editing loads an entry back into the form and replaces the stored record by id.",
+      "Server-side validation rejects incomplete entries with a 400, with error handling and toast feedback for every save, copy and delete.",
+      "Masked passwords with a show/hide toggle and one-click copy for site, username and password.",
+      "Environment-driven config (VITE_API_URL, MONGO_URI) for a split deploy: API on Render, frontend on Vercel."
+    ],
+    "liveUrl": "https://password-manager-am.vercel.app/",
+    "githubUrl": "https://github.com/Aryan-artist/password_manager",
+    "preview": "passop"
+  }
+]

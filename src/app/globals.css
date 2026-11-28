@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Tokens ────────────────────────────────────────────────
+   An edit-suite palette: deep ink background, paper text,
+   amber playhead, and four "clip" colours for the timeline. */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque Variable", var(--font-geist-sans), sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-playhead: var(--playhead);
+  --color-playhead-ink: var(--playhead-ink);
+  --color-clip-1: var(--clip-1);
+  --color-clip-2: var(--clip-2);
+  --color-clip-3: var(--clip-3);
+  --color-clip-4: var(--clip-4);
+  --color-leet: var(--leet);
+}
+
+:root {
+  --bg: #f1f3f8;
+  --surface: #ffffff;
+  --raised: #e7eaf2;
+  --line: #d5dbe7;
+  --ink: #101626;
+  --muted: #566078;
+  --playhead: #f5a300;
+  --playhead-ink: #8f5400;
+  --clip-1: #6a58e8;
+  --clip-2: #108f81;
+  --clip-3: #d8476f;
+  --clip-4: #2f6fe0;
+  --leet: #16a34a;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d1220;
+  --surface: #141b2c;
+  --raised: #1b2438;
+  --line: #26314a;
+  --ink: #e8ecf4;
+  --muted: #8f99b0;
+  --playhead: #ffb020;
+  --playhead-ink: #ffc350;
+  --clip-1: #8a7cf6;
+  --clip-2: #2ec4b2;
+  --clip-3: #f2668b;
+  --clip-4: #5b98f8;
+  --leet: #22c55e;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: hidden;
+}
+
+/* Only colour properties animate on theme switch, and only during the switch. */
+html.theme-switching * {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.25s ease, fill 0.35s ease !important;
+}
+
+::selection {
+  background: var(--playhead);
+  color: #101626;
+}
+
+:focus-visible {
+  outline: 2px solid var(--playhead);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Hero name letters are driven by JS via --w (weight) and --s (stretch). */
+.swell-letter {
+  display: inline-block;
+  font-variation-settings: "wght" var(--w, 640), "wdth" var(--s, 92);
+  will-change: font-variation-settings;
+}
+
+/* Subtle frame grid behind the hero. */
+.frame-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 70%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 30%, transparent 80%);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* ─── LeetCode grid ─────────────────────────────────────────
+   Cells are visible by default. JS arms them (hidden), then
+   data-in pops them in; a diagonal green wave loops forever. */
+.lc-cell {
+  background: var(--leet);
+  opacity: var(--o);
+  animation: lc-wave 4s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 1s);
+}
+.lc-grid[data-armed] .lc-cell {
+  transform: scale(0);
+  animation: none;
+}
+.lc-grid[data-armed][data-in] .lc-cell {
+  animation:
+    lc-pop 0.45s cubic-bezier(0.34, 1.8, 0.64, 1) both,
+    lc-wave 4s ease-in-out infinite;
+  animation-delay:
+    calc(var(--i) * 4ms),
+    calc(var(--i) * 4ms + var(--d) * 1s);
+}
+@keyframes lc-pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+@keyframes lc-wave {
+  0%, 60%, 100% { opacity: var(--o); filter: none; }
+  30% { opacity: 1; filter: brightness(1.3) drop-shadow(0 0 3px var(--leet)); }
+}
+
+/* ─── Custom cursor (blend blob) ────────────────────────────
+   Only active once JS adds .has-custom-cursor (first mouse move). */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+.cursor {
+  --cc: var(--playhead);
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.cursor.is-visible { opacity: 1; }
+html:not(.has-custom-cursor) .cursor { display: none; }
+
+.cursor-pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.cursor-blob {
+  --size: 16px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+  transform: var(--squash, none);
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  display: grid;
+  place-items: center;
+  transition:
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    scale 0.2s ease;
+}
+.cursor-label,
+.cursor-arrow {
+  grid-area: 1 / 1;
+  opacity: 0;
+  scale: 0.5;
+  transition: opacity 0.2s ease, scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cursor-label {
+  white-space: nowrap;
+  font: 600 12px/1 var(--font-sans);
+  letter-spacing: 0.01em;
+  padding: 0 16px;
+}
+.cursor-arrow { width: 22px; height: 22px; }
+
+.cursor[data-state="link"] .cursor-blob { --size: 64px; }
+.cursor[data-state="out"] .cursor-blob { --size: 72px; }
+.cursor[data-state="out"] .cursor-arrow { opacity: 1; scale: 1; }
+.cursor[data-state="big"] .cursor-blob { --size: 140px; }
+
+/* Text field: caret */
+.cursor[data-state="text"] .cursor-blob {
+  width: 3px;
+  height: 28px;
+  border-radius: 2px;
+  transform: none;
+  animation: cursor-blink 1s steps(1) infinite 0.4s;
+}
+
+/* Demo areas: solid accent pill with a label (no inversion so it stays readable) */
+.cursor[data-state="label"] { mix-blend-mode: normal; }
+.cursor[data-state="label"] .cursor-blob {
+  width: auto;
+  min-width: 72px;
+  height: 34px;
+  transform: none;
+  background: var(--cc);
+  color: #0b0f1a;
+}
+.cursor[data-state="label"] .cursor-label { opacity: 1; scale: 1; }
+
+/* Press feedback */
+.cursor.is-down .cursor-blob { scale: 0.75; }
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

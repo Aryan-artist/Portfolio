@@ -1,0 +1,123 @@
+{
+  "name": "Aryan Maurya",
+  "title": "Full Stack Developer",
+  "location": "New Delhi, India",
+  "tagline": "I build full-stack web apps, and I cut the trailers that launch them.",
+  "bio": [
+    "I'm a B.Tech CSE student at MAIT Delhi (CGPA 9.25) who likes the whole path of a product: the schema, the API, the real-time layer, and the interface people actually touch.",
+    "Most of my work is in TypeScript, React and Node. Lately that has meant raw WebSockets, Redis rate limiting and MongoDB aggregation pipelines. Off the keyboard I lead the video editing team at CSI InnoWave, which is where I learned that pacing matters as much in a UI as it does in a trailer."
+  ],
+  "status": "Open to internships",
+  "skillGroups": [
+    {
+      "label": "Languages",
+      "items": [
+        "C++",
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "label": "Frontend",
+      "items": [
+        "React.js",
+        "Next.js",
+        "Vite",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "label": "Backend & databases",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "WebSockets",
+        "MongoDB",
+        "Redis",
+        "RESTful APIs",
+        "Multer",
+        "Cloudinary",
+        "bcryptjs"
+      ]
+    },
+    {
+      "label": "CS fundamentals",
+      "items": [
+        "Data Structures & Algorithms",
+        "Object-Oriented Programming",
+        "DBMS",
+        "Operating Systems",
+        "Computer Networks"
+      ]
+    },
+    {
+      "label": "Tools & platforms",
+      "items": [
+        "Git",
+        "GitHub",
+        "Docker",
+        "Postman",
+        "Render",
+        "Vercel"
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "organization": "CSI InnoWave",
+      "organizationUrl": "https://www.linkedin.com/company/csi-innowave/posts/?feedView=all",
+      "period": "Oct 2024 – Present",
+      "roles": [
+        {
+          "title": "Editorial Head (Video Editing)",
+          "period": "Sep 2026 – Present"
+        },
+        {
+          "title": "Content Team Executive",
+          "period": "Oct 2024 – Sep 2026"
+        }
+      ],
+      "points": [
+        "Lead the video editing team producing promotional reels, event trailers and post-production media for college-wide hackathons and technical workshops, driving student engagement across social channels.",
+        "Previously directed content creation and cross-functional event communications, supporting the promotion and execution of multiple technical and non-technical college events."
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "title": "300+ problems solved on LeetCode",
+      "detail": "Data structures and algorithms across arrays, strings, recursion and dynamic programming.",
+      "url": "https://leetcode.com/u/AryanMaurya_/"
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech, Computer Science & Engineering",
+      "institution": "Maharaja Agrasen Institute of Technology, Delhi",
+      "period": "2024 – 2028",
+      "grade": "CGPA 9.25 / 10"
+    },
+    {
+      "degree": "Class XII",
+      "institution": "Hansraj Model School, Rohini, Delhi",
+      "period": "2023 – 2024",
+      "grade": "89%"
+    },
+    {
+      "degree": "Class X",
+      "institution": "RPS Public School, Dharuhera",
+      "period": "2021 – 2022",
+      "grade": "97.6%"
+    }
+  ],
+  "socialLinks": {
+    "github": "https://github.com/Aryan-artist",
+    "linkedin": "https://www.linkedin.com/in/aryan-m-5b999932b/",
+    "twitter": "https://x.com/aryan80502",
+    "leetcode": "https://leetcode.com/u/AryanMaurya_/",
+    "email": "aryanmaur45@gmail.com"
+  }
+}
